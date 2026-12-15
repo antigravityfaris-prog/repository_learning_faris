@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Mini CMS — Neo-Brutalist Editorial Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="admin-page" class="admin-shell">
+  <main id="admin-container">
+    <!-- Section Login (Hanya tampil jika belum login) -->
+    <section id="login-section" class="login-wrapper">
+      <div id="login-box" class="login-card">
+        <div class="login-card-header">
+          <span class="brand-logo" style="color: #FFFFFF;">
+            TEREATH<span class="brand-dot" aria-hidden="true"></span>
+          </span>
+          <span class="section-kicker" style="color: #FFFFFF;">// CMS ACCESS</span>
+        </div>
+
+        <div class="login-card-body">
+          <p class="hero-eyebrow">// AUTHENTICATION REQUIRED</p>
+          <h1 id="login-heading" class="login-title">ADMIN LOGIN</h1>
+          <p id="login-subtitle" class="hero-bio" style="margin-bottom: 24px;">
+            Masuk untuk mengelola arsip galeri projek worldbuilding.
+          </p>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email Admin</label>
+              <input id="login-email" type="email" name="email" placeholder="admin@tereath.local" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" name="password" placeholder="Masukkan password" required>
+            </div>
+            <p id="login-error" class="error-text hidden" role="alert"></p>
+            <button id="login-submit-btn" class="btn btn-accent" type="submit" style="width: 100%;">MASUK DASHBOARD &rarr;</button>
+          </form>
+
+          <p id="login-back-wrap" class="small-note">
+            <a id="login-back-link" href="index.html">&larr; KEMBALI KE PORTOFOLIO PUBLIK</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Mini CMS (Hanya tampil jika sudah login) -->
+    <section id="cms-dashboard" class="hidden">
+      <header id="admin-header" class="admin-topbar">
+        <div class="container admin-topbar-inner">
+          <div class="admin-title-group">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="brand-logo">TEREATH<span class="brand-dot" aria-hidden="true"></span></span>
+              <span class="badge badge-red">MINI CMS</span>
+            </div>
+            <h1 id="dashboard-heading" class="admin-dashboard-title">DASHBOARD KELOLA ARSIP</h1>
+            <p id="admin-user-info" class="admin-user-label"></p>
+          </div>
+
+          <div id="admin-actions" class="btn-group">
+            <a id="back-to-portfolio-link" class="btn btn-secondary" href="index.html">LIHAT PORTOFOLIO &rarr;</a>
+            <button id="logout-btn" class="btn btn-danger" type="button">LOGOUT &rarr;</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <!-- Admin Stats Strip -->
+        <div class="admin-stats-strip">
+          <div class="stat-item">
+            <div id="admin-total-works" class="stat-number">00</div>
+            <div class="stat-label">TOTAL KARYA TERSIMPAN</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">ACTIVE</div>
+            <div class="stat-label">STATUS SESI ADMIN</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">TEREATH</div>
+            <div class="stat-label">TEMA GALERI EDITORIAL</div>
+          </div>
+        </div>
+
+        <div class="admin-workspace-grid">
+          <!-- Form Tambah Konten (Create) -->
+          <section id="add-content-section" class="brutal-panel">
+            <div class="brutal-panel-header">
+              <h2 id="add-content-heading" class="section-kicker">// 01 &mdash; TAMBAH KARYA BARU</h2>
+              <span class="asterisk-red" aria-hidden="true">&#10035;</span>
+            </div>
+
+            <div class="brutal-panel-body">
+              <form id="add-content-form">
+                <div class="form-group">
+                  <label for="content-title">Judul Karya</label>
+                  <input id="content-title" type="text" name="title" placeholder="Contoh: Kapal Penjelajah Kelas Tereath" required>
+                </div>
+                <div class="form-group">
+                  <label for="content-category">Kategori</label>
+                  <input id="content-category" type="text" name="category" placeholder="Contoh: Desain Mesin Tempur" required>
+                </div>
+                <div class="form-group">
+                  <label for="content-image-url">URL Gambar (Opsional)</label>
+                  <input id="content-image-url" type="url" name="image_url" placeholder="https://contoh.com/gambar.jpg">
+                </div>
+                <div class="form-group">
+                  <label for="content-summary">Ringkasan Singkat</label>
+                  <textarea id="content-summary" name="summary" rows="2" placeholder="Ringkasan singkat karya..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="content-body">Isi Lengkap</label>
+                  <textarea id="content-body" name="content" rows="5" placeholder="Deskripsi lengkap lore, spesifikasi, atau cerita..." required></textarea>
+                </div>
+                <p id="form-feedback" class="feedback-text hidden" role="status"></p>
+                <button id="add-content-btn" class="btn" type="submit" style="width: 100%;">SIMPAN KARYA &rarr;</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+          <section id="manage-content-section" class="brutal-panel">
+            <div class="brutal-panel-header">
+              <h2 id="manage-content-heading" class="section-kicker">// 02 &mdash; DAFTAR KELOLA KARYA</h2>
+              <span class="editorial-note">CRUD ARCHIVE</span>
+            </div>
+
+            <div class="brutal-panel-body">
+              <div id="admin-content-list" class="admin-list">
+                <!-- Daftar karya admin dimuat secara dinamis oleh app.js -->
+              </div>
+              <p id="admin-empty-state" class="empty-state-box hidden">Belum ada konten tersimpan.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
